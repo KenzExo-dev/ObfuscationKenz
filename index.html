@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscate Guard 🛡️</title>
+</head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;text-align:center;">
+    <h2 style="color:#fff;">🛡️ OSCATE GUARD V1 🛡️</h2>
+    <p style="font-size:12px;">Lindungi script [SYSTEM NAME] Tuan dari tukang copas!</p>
+    
+    <textarea id="input" style="width:95%;height:150px;background:#1a1a1a;color:#0f0;border:1px solid #0f0;padding:5px;" placeholder="Tempel script asli di sini..."></textarea>
+    
+    <button onclick="protect()" style="width:100%;padding:12px;margin-top:10px;background:#0088ff;color:#fff;border:none;font-weight:bold;border-radius:5px;">PROTECT SCRIPT! 🔒</button>
+    
+    <div id="result" style="margin-top:20px;padding:10px;background:#111;border:1px dashed #0088ff;word-break:break-all;text-align:left;font-size:11px;color:#00e5ff;">
+        Hasil acakan bakal muncul di sini...
+    </div>
+
+    <script>
+        function protect() {
+            let code = document.getElementById('input').value;
+            if(!code) return alert("Isi dulu script-nya, Tuan!");
+
+            // Teknik Hex Encoding (Lebih susah dibaca AI dibanding Base64 biasa)
+            let hex = "";
+            for (let i = 0; i < code.length; i++) {
+                hex += "\\" + code.charCodeAt(i).toString(16).padStart(2, '0');
+            }
+
+            // Membungkus dalam fungsi anonim biar logic aslinya ketutup
+            let protectedCode = `-- Protected by OscateVip for R4VENGPT\n`;
+            protectedCode += `local _0xKenz = "${hex}"\n`;
+            protectedCode += `loadstring(_0xKenz:gsub("\\\\(%x%x)", function(h) return string.char(tonumber(h, 16)) end))()`;
+
+            document.getElementById('result').innerText = protectedCode;
+        }
+    </script>
+</body>
+</html>
