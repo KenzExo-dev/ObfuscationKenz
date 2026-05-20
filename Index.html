@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TROLL BY KING KENZ</title>
+    <style>
+        body { background: black; color: white; text-align: center; font-family: sans-serif; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; margin: 0; }
+        .flicker { animation: blink 0.1s infinite; }
+        @keyframes blink { 0% { background: black; } 50% { background: white; } 100% { background: black; } }
+        
+        #stopBtn { 
+            display: none; position: absolute; bottom: 20%; padding: 20px 40px; 
+            font-size: 18px; cursor: pointer; background: red; color: white; border: none; border-radius: 10px;
+        }
+    </style>
+</head>
+<body id="body" class="flicker" onclick="enableAudio()">
+
+    <div id="content">
+        <h1>HP LU KENA TROLL AMA KING KENZ</h1>
+        <p>By Kenz</p>
+        <hr>
+        <h3>Pesan dari Kenz:</h3>
+        <p>Sentuh layar untuk menerima nasib tapi boong</p>
+    </div>
+
+    <button id="stopBtn" onclick="stopTroll()">Cukup Kenz I Love You</button>
+
+    <audio id="audio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var audio = document.getElementById("audio");
+        var hasStarted = false;
+
+        function enableAudio() {
+            if (!hasStarted) {
+                audio.play();
+                hasStarted = true;
+                
+                // Munculin tombol setelah 5 detik dari sentuhan pertama
+                setTimeout(function() {
+                    document.getElementById('stopBtn').style.display = 'block';
+                }, 50000);
+            }
+        }
+
+        function stopTroll() {
+            document.body.classList.remove('flicker');
+            document.getElementById('content').style.display = 'none';
+            audio.pause();
+            document.getElementById('stopBtn').style.display = 'none';
+            document.body.innerHTML = "<h1>Kenz Baik Banget ❤️</h1>";
+        }
+    </script>
+</body>
